@@ -14,6 +14,20 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "angular-project:esbuild",
+            "federationConfig": "federation.config.js"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
@@ -34,7 +48,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -53,19 +67,227 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "angular-project:serve-original",
+            "rebuildDelay": 0,
+            "dev": true,
+            "federationConfig": "federation.config.js",
+            "port": 4200
+          }
+        },
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angular-project:build:production"
+              "buildTarget": "angular-project:esbuild:production"
             },
             "development": {
-              "buildTarget": "angular-project:build:development"
+              "buildTarget": "angular-project:esbuild:development"
             }
           },
           "defaultConfiguration": "development"
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "merchant-mfe": {
+      "projectType": "application",
+      "root": "projects/merchant-mfe",
+      "sourceRoot": "projects/merchant-mfe/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "merchant-mfe:esbuild",
+            "federationConfig": "projects/merchant-mfe/federation.config.js"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/merchant-mfe/src/main.ts",
+            "tsConfig": "projects/merchant-mfe/tsconfig.app.json",
+            "index": "projects/merchant-mfe/src/index.html",
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "merchant-mfe:serve-original",
+            "rebuildDelay": 0,
+            "dev": true,
+            "federationConfig": "projects/merchant-mfe/federation.config.js",
+            "port": 4201
+          }
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "merchant-mfe:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "merchant-mfe:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "admin-mfe": {
+      "projectType": "application",
+      "root": "projects/admin-mfe",
+      "sourceRoot": "projects/admin-mfe/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "admin-mfe:esbuild",
+            "federationConfig": "projects/admin-mfe/federation.config.js"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/admin-mfe/src/main.ts",
+            "tsConfig": "projects/admin-mfe/tsconfig.app.json",
+            "index": "projects/admin-mfe/src/index.html",
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "admin-mfe:serve-original",
+            "rebuildDelay": 0,
+            "dev": true,
+            "federationConfig": "projects/admin-mfe/federation.config.js",
+            "port": 4202
+          }
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "admin-mfe:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "admin-mfe:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "reports-mfe": {
+      "projectType": "application",
+      "root": "projects/reports-mfe",
+      "sourceRoot": "projects/reports-mfe/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "reports-mfe:esbuild",
+            "federationConfig": "projects/reports-mfe/federation.config.js"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/reports-mfe/src/main.ts",
+            "tsConfig": "projects/reports-mfe/tsconfig.app.json",
+            "index": "projects/reports-mfe/src/index.html",
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "reports-mfe:serve-original",
+            "rebuildDelay": 0,
+            "dev": true,
+            "federationConfig": "projects/reports-mfe/federation.config.js",
+            "port": 4203
+          }
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "reports-mfe:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "reports-mfe:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }

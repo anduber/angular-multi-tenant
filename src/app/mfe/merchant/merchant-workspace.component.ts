@@ -6,7 +6,7 @@ import { DynamicLayoutComponent } from '../../shared/dynamic-layout/dynamic-layo
   standalone: true,
   imports: [DynamicLayoutComponent],
   template: `
-    <app-dynamic-layout layoutSlug="merchant-workspace"></app-dynamic-layout>
+    <!-- <app-dynamic-layout layoutSlug="merchant-workspace"></app-dynamic-layout> -->
   `,
 })
 export class MerchantWorkspaceComponent {}

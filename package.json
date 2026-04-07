@@ -4,13 +4,24 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:merchant": "ng serve merchant-mfe",
+    "start:admin": "ng serve admin-mfe",
+    "start:reports": "ng serve reports-mfe",
+    "start:mfes": "npx concurrently \"ng serve merchant-mfe\" \"ng serve admin-mfe\" \"ng serve reports-mfe\"",
+    "start:all": "npx concurrently \"ng serve merchant-mfe\" \"ng serve admin-mfe\" \"ng serve reports-mfe\" \"ng serve\"",
     "build": "ng build",
+    "build:merchant": "ng build merchant-mfe",
+    "build:admin": "ng build admin-mfe",
+    "build:reports": "ng build reports-mfe",
+    "build:all": "ng build && ng build merchant-mfe && ng build admin-mfe && ng build reports-mfe",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
   "packageManager": "npm@10.9.2",
   "dependencies": {
+    "@angular-architects/native-federation": "^21.2.3",
+    "@angular/animations": "^21.2.7",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
@@ -20,6 +31,7 @@
     "@ngrx/effects": "^21.1.0",
     "@ngrx/store": "^21.1.0",
     "@ngrx/store-devtools": "^21.1.0",
+    "es-module-shims": "^2.8.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

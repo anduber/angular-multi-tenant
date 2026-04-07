@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/reports-mfe"
+  },
+  "include": [
+    "src/**/*.ts",
+    "../shared-lib/src/public-api.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
