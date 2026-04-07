@@ -28,6 +28,12 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/merchant-mfe/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/admin-mfe/tsconfig.app.json"
     }
   ]
 }
